@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Game Chinh Phục Bảng Nhân Lớp 3 - Bùi Thị Lương</title>
+<style>
+:root{
+  --navy:#082f73;--blue:#0f4c81;--blue2:#1565c0;--sky:#dbeafe;--gold:#fbbf24;--orange:#f97316;
+  --green:#16a34a;--red:#dc2626;--white:#ffffff;--ink:#0f172a;--muted:#64748b;--card:#f8fbff;
+}
+*{box-sizing:border-box}
+html{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at top left,#1e88e5 0,#0b3a79 35%,#061f4f 100%);color:var(--ink);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:22px}.hidden{display:none!important}.center{text-align:center}
+.hero,.panel,.gamecard{background:linear-gradient(180deg,#ffffff,#edf6ff);border-radius:30px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative;overflow:hidden;border:3px solid rgba(255,255,255,.65)}
+.hero:before{content:'✖ ÷ ⭐ 🎁';position:absolute;font-size:92px;left:-10px;top:8px;opacity:.08;color:#0f4c81}.hero:after{content:'🏆';position:absolute;font-size:150px;right:20px;bottom:-35px;opacity:.13}
+h1{font-family:'Baloo 2','Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:42px;line-height:1.15;margin:8px 0;color:var(--navy);text-transform:uppercase;font-weight:800;letter-spacing:.2px}.subtitle{font-size:20px;color:#1e3a8a;margin:8px 0 4px}.author{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;display:inline-block;background:#e0f2fe;border:2px solid #60a5fa;color:#0c4a6e;border-radius:999px;padding:10px 18px;font-size:18px;font-weight:800;margin:8px 0 14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0;text-align:left}.rule{background:white;border:2px dashed #60a5fa;border-radius:20px;padding:15px;box-shadow:0 8px 18px rgba(15,76,129,.12)}.rule b{color:var(--navy)}
+input,select,button{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:18px;border-radius:16px;border:2px solid #93c5fd;padding:13px 16px}input:focus,select:focus{outline:3px solid #bfdbfe}button{border:none;cursor:pointer;font-weight:800;background:var(--blue2);color:white;box-shadow:0 7px 0 #06326b;transition:.15s;letter-spacing:.2px}button:hover{transform:translateY(-2px);filter:brightness(1.05)}button:active{transform:translateY(4px);box-shadow:0 3px 0 #06326b}.orange{background:var(--orange);box-shadow:0 7px 0 #b45309}.green{background:var(--green);box-shadow:0 7px 0 #166534}.gray{background:#64748b;box-shadow:0 7px 0 #334155}.gold{background:var(--gold);color:#713f12;box-shadow:0 7px 0 #b45309}.red{background:var(--red);box-shadow:0 7px 0 #991b1b}
+.formrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.tableBtn{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:24px;font-weight:800;padding:18px;background:#1d4ed8;box-shadow:0 7px 0 #082f73}.tableBtn.selected{background:var(--gold);color:#713f12;box-shadow:0 7px 0 #b45309}.modeRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.modeBtn{background:#0ea5e9;box-shadow:0 7px 0 #0369a1}.modeBtn.selected{background:#22c55e;box-shadow:0 7px 0 #15803d}
+.topbar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}.stat{background:white;border-radius:18px;padding:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.16);border-top:5px solid #1d4ed8}.stat b{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;display:block;color:var(--navy);font-size:22px;font-weight:800}.phase{display:inline-block;background:#dbeafe;color:#0b3a79;border-radius:999px;padding:9px 16px;font-weight:900;border:2px solid #60a5fa}.progress{height:25px;background:#dbeafe;border-radius:999px;overflow:hidden;margin:16px 0;border:2px solid #bfdbfe}.bar{height:100%;background:linear-gradient(90deg,#fbbf24,#22c55e,#38bdf8);width:0%;transition:.35s}.question{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:34px;font-weight:800;text-align:center;margin:22px 0;color:#061f4f;line-height:1.35}.question small{display:block;font-size:22px;color:#334155;font-weight:700;margin-top:8px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.choice{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:34px;font-weight:800;padding:24px;background:#fef3c7;color:#713f12;box-shadow:0 7px 0 #d97706}.answerBox{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.answerBox input{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;font-size:32px;text-align:center;width:210px;border-color:#60a5fa;font-weight:900}.feedback{font-family:'Be Vietnam Pro','Segoe UI',Tahoma,Arial,sans-serif;margin-top:20px;padding:18px;border-radius:20px;font-size:22px;font-weight:800;text-align:center}.ok{background:#dcfce7;color:#166534;border:2px solid #86efac}.bad{background:#fee2e2;color:#991b1b;border:2px solid #fca5a5}.reward{font-size:30px;margin-top:8px}.mascot{font-size:70px;text-align:center;animation:bob 1.8s infinite}.mascot.jump{animation:jump .5s ease}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes jump{50%{transform:translateY(-28px) scale(1.12)}}
+.review{background:#f8fafc;border-radius:18px;padding:14px;margin:11px 0;border-left:8px solid #2563eb;text-align:left}.review.wrong{border-color:#ef4444}.finalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.badge{font-size:44px}.small{font-size:15px;color:var(--muted)}.footer{text-align:center;color:#bfdbfe;margin:16px;font-weight:700}.confetti,.stars{position:fixed;pointer-events:none;inset:0;overflow:hidden;z-index:50}.piece{position:absolute;font-size:28px;animation:fall 1.5s linear forwards}@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}.starPiece{position:absolute;font-size:30px;animation:fly 1s ease-out forwards}@keyframes fly{to{transform:translateY(-120px) scale(.2);opacity:0}}
+.leader{width:100%;border-collapse:collapse;margin-top:12px}.leader th,.leader td{border:1px solid #bfdbfe;padding:10px;text-align:center}.leader th{background:#dbeafe;color:#082f73}.printOnly{display:none}
+
+.brandBlock{margin-bottom:10px}.quickSetup{background:rgba(255,255,255,.88);border:2px solid #bfdbfe;border-radius:26px;padding:18px;margin-top:14px;box-shadow:0 12px 28px rgba(15,76,129,.12)}
+.chooseBox{background:#f8fbff;border:2px solid #dbeafe;border-radius:22px;padding:14px;margin:14px 0}.chooseBox h2{margin:4px 0 12px;color:var(--navy);font-size:22px}.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.topInputs input{min-width:260px}.actionRow{align-items:center}.startBig{font-size:24px;padding:16px 28px}.guideBox{margin-top:18px;margin-bottom:0}.roundGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.roundGrid .modeBtn{width:100%;font-size:17px;padding:13px 10px}
+@media(max-width:800px){.hero:after,.hero:before{display:none}.quickSetup{padding:12px;border-radius:20px}.twoCol{grid-template-columns:1fr}.topInputs{display:grid;grid-template-columns:1fr;gap:10px}.topInputs input,.topInputs select{width:100%;min-width:0}.chooseBox{padding:12px;margin:10px 0}.chooseBox h2{font-size:18px;text-align:left}.modeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.roundGrid{grid-template-columns:1fr}.modeBtn{width:100%;font-size:16px;padding:13px 10px;box-shadow:0 5px 0 #0369a1}.actionRow{display:grid;grid-template-columns:1fr;gap:10px}.actionRow button{width:100%;font-size:18px;padding:14px 10px}.startBig{font-size:21px!important;padding:16px 10px!important}.guideBox{grid-template-columns:1fr;gap:10px;margin-top:14px}.rule{padding:12px;font-size:15px}.subtitle{font-size:16px}.author{font-size:15px;padding:8px 12px}.tableBtn{font-size:19px;padding:14px 8px;box-shadow:0 5px 0 #082f73}input,select,button{font-size:16px}.hero,.panel,.gamecard{border-radius:22px}}
+@media(max-width:420px){.wrap{padding:8px}.hero,.panel,.gamecard{padding:12px}.tables{gap:8px}.tableBtn{font-size:18px;padding:13px 6px}.chooseBox h2{font-size:17px}h1{font-size:24px}.author{font-size:14px}.rules{margin:12px 0}.quickSetup{margin-top:10px}.topbar{gap:7px}.stat{padding:9px}.stat b{font-size:18px}.question{font-size:23px}.answerBox input{width:100%;max-width:210px}.choice{font-size:28px;padding:18px}}
+
+@media(max-width:800px){.topbar{grid-template-columns:repeat(2,1fr)}.tables{grid-template-columns:repeat(2,1fr)}.choices{grid-template-columns:1fr}h1{font-size:30px}.question{font-size:26px}.wrap{padding:12px}.hero,.panel,.gamecard{padding:18px}}
+@media print{body{background:white}.noPrint,button{display:none!important}.printOnly{display:block}.wrap{max-width:100%;padding:0}.hero,.panel,.gamecard{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="start" class="hero center">
+  <div class="brandBlock">
+    <h1>🎮 Game Chinh Phục Bảng Nhân Lớp 3</h1>
+    <p class="subtitle">Ôn tập bảng nhân và bảng chia từ 2 đến 9</p>
+    <div class="author">Thiết kế và phát triển: Cô giáo Bùi Thị Lương</div>
+  </div>
+
+  <div class="quickSetup">
+    <div class="formrow topInputs">
+      <input id="student" placeholder="Nhập tên học sinh" />
+      <select id="mascotPick">
+        <option>🐼 Panda</option><option>🐰 Thỏ</option><option>🐸 Ếch</option><option>🐧 Cánh cụt</option><option>🦁 Sư tử</option>
+      </select>
+    </div>
+
+    <div class="chooseBox">
+      <h2>1. Chọn bảng cần luyện tập</h2>
+      <div id="tableButtons" class="tables"></div>
+    </div>
+
+    <div class="chooseBox twoCol">
+      <div>
+        <h2>2. Chọn nội dung</h2>
+        <div class="modeRow">
+          <button id="modeMul" class="modeBtn selected" onclick="setMode('mul')">✖ Bảng nhân</button>
+          <button id="modeDiv" class="modeBtn" onclick="setMode('div')">÷ Bảng chia</button>
+        </div>
+      </div>
+      <div>
+        <h2>3. Chọn vòng chơi</h2>
+        <div class="modeRow roundGrid">
+          <button id="roundMc" class="modeBtn selected" onclick="setRound('mc')">🥇 Trắc nghiệm</button>
+          <button id="roundInput" class="modeBtn" onclick="setRound('input')">🥈 Tự điền</button>
+          <button id="roundWord" class="modeBtn" onclick="setRound('word')">🥉 Toán lời văn</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="formrow actionRow">
+      <button class="orange startBig" onclick="startGame()">▶️ BẮT ĐẦU CHƠI</button>
+      <button class="gray" onclick="showLeaderboard()">🏆 Xếp hạng</button>
+      <button class="gold" onclick="toggleSound()" id="soundBtn">🔊 Âm thanh</button>
+    </div>
+  </div>
+
+  <div class="rules guideBox">
+    <div class="rule"><b>🥇 Vòng 1: Trắc nghiệm 2 đáp án</b><br>Chọn đáp án đúng. Mỗi câu đúng được <b>10 điểm</b>.</div>
+    <div class="rule"><b>🥈 Vòng 2: Tự điền kết quả</b><br>Nhập kết quả phép nhân/chia. Mỗi câu đúng được <b>15 điểm</b>.</div>
+    <div class="rule"><b>🥉 Vòng 3: Toán có lời văn</b><br>Đề gắn với cuộc sống, trộn cả nhân và chia. Mỗi câu đúng được <b>20 điểm</b>.</div>
+    <div class="rule"><b>🎁 Cách thưởng</b><br>Mỗi lần chơi chỉ chọn <b>1 vòng gồm 10 câu</b>.<br>Cuối lượt chơi, học sinh nhận <b>1 món quà bất kì</b> không trùng lặp.</div>
+  </div>
+</section>
+<section id="game" class="hidden noPrint">
+  <div class="topbar"><div class="stat">👦 Học sinh<b id="sName">...</b></div><div class="stat">📘 Bảng<b id="sTable">2</b></div><div class="stat">⭐ Điểm<b id="sScore">0</b></div><div class="stat">🎁 Combo<b id="sReward">0</b></div><div class="stat">⏰ Thời gian<b id="sTime">00:00</b></div><div class="stat">🔥 Combo<b id="sCombo">0</b></div></div>
+  <div class="gamecard"><div class="center"><span class="phase" id="phase">Vòng 1</span></div><div class="progress"><div class="bar" id="bar"></div></div><div class="mascot" id="mascot">🐼</div><div class="question" id="question"></div><div id="choices" class="choices"></div><div id="answerBox" class="answerBox hidden"><input id="answerInput" type="number" placeholder="Kết quả" /><button class="green" onclick="submitInput()">Kiểm tra</button></div><div id="feedback" class="feedback hidden"></div><div class="formrow"><button id="nextBtn" class="orange hidden" onclick="nextQuestion()">Câu tiếp theo ➜</button></div></div>
+</section>
+<section id="result" class="hidden panel center">
+  <h1>🎉 Kết quả luyện tập</h1><div class="author">Cô giáo Bùi Thị Lương</div><div class="finalGrid"><div class="rule"><div class="badge">⭐</div><b id="rScore">0</b><br>Điểm</div><div class="rule"><div class="badge">🎁</div><b id="rRewards">0</b><br>Combo</div><div class="rule"><div class="badge" id="giftIcon">🎁</div><b id="giftName">Món quà</b><br>Quà nhận được</div><div class="rule"><div class="badge">✅</div><b id="rCorrect">0/0</b><br>Số câu đúng</div><div class="rule"><div class="badge">⏰</div><b id="rTime">00:00</b><br>Thời gian</div></div><h2 id="comment"></h2><div class="formrow noPrint"><button class="green" onclick="window.print()">🖨️ In kết quả</button><button class="orange" onclick="restartSame()">🔁 Chơi lại bảng này</button><button onclick="goHome()">🏠 Về trang đầu</button></div><h2>📄 Xem lại câu hỏi</h2><div id="reviewList"></div></section>
+<section id="leaderPanel" class="hidden panel center"><h1>🏆 Bảng xếp hạng</h1><div id="leaderContent"></div><button onclick="goHome()">🏠 Về trang đầu</button></section>
+<div class="footer">© 2026 Bùi Thị Lương</div>
+</div><div id="confetti" class="confetti"></div><div id="stars" class="stars"></div>
+<script>
+let selectedTable=2,mode='mul',selectedRound='mc',questions=[],idx=0,score=0,rewards=0,combo=0,correct=0,startTime,timer,answered=false,soundOn=true,review=[],currentGift=null;
+const praise=['Tuyệt vời!','Chính xác!','Em thật giỏi!','Siêu thông minh!','Xuất sắc!','Cố lên, em làm rất tốt!'];
+const items=['quả táo','bông hoa','viên kẹo','quyển vở','chiếc bút','con cá','quả bóng','cái bánh','nhãn vở','tấm thiệp','quyển truyện','chai nước','hộp sữa','chiếc cốc','bông sen','chiếc khẩu trang'];
+const names=['Lan','Nam','Mai','An','Bình','Hoa','Minh','Hà','Tuấn','Linh','Phúc','Vy'];
+const places=['lớp học','thư viện','sân trường','cửa hàng sách','vườn rau','bếp ăn bán trú','nhà văn hóa','siêu thị mini'];
+const wordTemplates={
+  mul:[
+    (name,a,n,thing,place,ans)=>({text:`Ở ${place}, ${name} xếp ${a} khay. Mỗi khay có ${n} ${thing}. Hỏi có tất cả bao nhiêu ${thing}?`,explain:`Có ${a} khay, mỗi khay ${n} ${thing}, ta lấy ${a} × ${n} = ${ans}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Mỗi ngày ${name} đọc ${n} trang sách. Trong ${a} ngày, ${name} đọc được bao nhiêu trang?`,explain:`Mỗi ngày ${n} trang, ${a} ngày là ${a} × ${n} = ${ans} trang.`}),
+    (name,a,n,thing,place,ans)=>({text:`Một tổ có ${a} bạn. Mỗi bạn mang ${n} ${thing} để trang trí lớp. Cả tổ mang bao nhiêu ${thing}?`,explain:`Cả tổ có ${a} bạn, mỗi bạn ${n} ${thing}, ta lấy ${a} × ${n} = ${ans}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Trong giờ Mĩ thuật, cô giáo phát cho ${a} nhóm, mỗi nhóm ${n} ${thing}. Cô giáo đã phát bao nhiêu ${thing}?`,explain:`Có ${a} nhóm, mỗi nhóm ${n} ${thing}, ta tính ${a} × ${n} = ${ans}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Một xe đạp có 2 bánh. Nếu có ${ans/2===Math.floor(ans/2)?ans/2:a} xe đạp thì có bao nhiêu bánh xe?`,explain:`Số bánh xe bằng số xe nhân với 2.` ,specialAnswer: ans/2===Math.floor(ans/2)?(ans/2)*2:a*2}),
+    (name,a,n,thing,place,ans)=>({text:`Mỗi bàn trong lớp có ${n} học sinh ngồi. Có ${a} bàn như vậy. Hỏi có tất cả bao nhiêu học sinh?`,explain:`Có ${a} bàn, mỗi bàn ${n} học sinh, ta lấy ${a} × ${n} = ${ans}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Mỗi hộp có ${n} chiếc bút màu. ${name} có ${a} hộp. Hỏi ${name} có bao nhiêu chiếc bút màu?`,explain:`Có ${a} hộp, mỗi hộp ${n} chiếc, ta lấy ${a} × ${n} = ${ans}.`})
+  ],
+  div:[
+    (name,a,n,thing,place,ans)=>({text:`${name} có ${ans} ${thing}, chia đều vào ${n} túi. Hỏi mỗi túi có bao nhiêu ${thing}?`,explain:`Chia đều ${ans} ${thing} vào ${n} túi, ta lấy ${ans} : ${n} = ${a}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Lớp 3A có ${ans} học sinh, chia đều thành ${n} nhóm để chơi trò chơi. Mỗi nhóm có bao nhiêu học sinh?`,explain:`Chia đều ${ans} học sinh thành ${n} nhóm, ta lấy ${ans} : ${n} = ${a}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Có ${ans} ${thing} được xếp đều vào các hộp, mỗi hộp ${n} ${thing}. Hỏi xếp được bao nhiêu hộp?`,explain:`Mỗi hộp có ${n} ${thing}, ta lấy ${ans} : ${n} = ${a} hộp.`}),
+    (name,a,n,thing,place,ans)=>({text:`Thư viện có ${ans} quyển truyện, chia đều cho ${n} giá sách. Mỗi giá có bao nhiêu quyển truyện?`,explain:`Chia đều ${ans} quyển cho ${n} giá, ta lấy ${ans} : ${n} = ${a}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Cô giáo có ${ans} nhãn vở, phát đều cho ${n} bạn. Mỗi bạn nhận được bao nhiêu nhãn vở?`,explain:`Phát đều ${ans} nhãn vở cho ${n} bạn, ta lấy ${ans} : ${n} = ${a}.`}),
+    (name,a,n,thing,place,ans)=>({text:`Có ${ans} chiếc bánh chia đều vào ${n} đĩa. Mỗi đĩa có bao nhiêu chiếc bánh?`,explain:`Chia đều ${ans} chiếc bánh vào ${n} đĩa, ta lấy ${ans} : ${n} = ${a}.`}),
+    (name,a,n,thing,place,ans)=>({text:`${name} có ${ans} viên bi. Mỗi bạn được ${n} viên bi. Hỏi chia được cho bao nhiêu bạn?`,explain:`Mỗi bạn ${n} viên, ta lấy ${ans} : ${n} = ${a} bạn.`})
+  ]
+};
+const giftPool=[
+  {icon:'🧸',name:'Con gấu bông'}, {icon:'🎁',name:'Hộp quà bí mật'}, {icon:'✏️',name:'Hộp bút xinh xắn'},
+  {icon:'🪆',name:'Búp bê đáng yêu'}, {icon:'🦸',name:'Siêu nhân dũng cảm'}, {icon:'🚗',name:'Xe đồ chơi'},
+  {icon:'🧩',name:'Bộ xếp hình'}, {icon:'📚',name:'Quyển truyện tranh'}, {icon:'🎨',name:'Bộ màu vẽ'},
+  {icon:'🏀',name:'Quả bóng nhỏ'}, {icon:'🐻',name:'Gấu nâu mini'}, {icon:'🦄',name:'Kỳ lân cầu vồng'},
+  {icon:'🤖',name:'Robot thông minh'}, {icon:'🎀',name:'Nơ xinh'}, {icon:'🍭',name:'Kẹo mút may mắn'}
+];
+function $(id){return document.getElementById(id)}
+function init(){let box=$('tableButtons');box.innerHTML='';for(let i=2;i<=9;i++){let b=document.createElement('button');b.className='tableBtn'+(i===2?' selected':'');b.innerHTML='Bảng '+i;b.onclick=()=>selectTable(i);box.appendChild(b)}let old=localStorage.getItem('studentName');if(old)$('student').value=old}
+function selectTable(n){selectedTable=n;document.querySelectorAll('.tableBtn').forEach((b,i)=>b.classList.toggle('selected',i+2===n))}
+function setMode(m){mode=m;$('modeMul').classList.toggle('selected',m==='mul');$('modeDiv').classList.toggle('selected',m==='div')}
+function setRound(r){selectedRound=r;$('roundMc').classList.toggle('selected',r==='mc');$('roundInput').classList.toggle('selected',r==='input');$('roundWord').classList.toggle('selected',r==='word')}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').innerText=soundOn?'🔊 Âm thanh':'🔇 Tắt âm'}
+function beep(ok=true){if(!soundOn)return;try{let ac=new (window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=ok?700:180;o.type=ok?'sine':'sawtooth';g.gain.value=.07;o.start();setTimeout(()=>{o.stop();ac.close()},ok?130:220)}catch(e){}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function wrongNear(ans){let d=[-3,-2,-1,1,2,3,4,-4].map(x=>ans+x).filter(x=>x>0&&x!==ans);return d[Math.floor(Math.random()*d.length)]}
+function makeQuestions(){let q=[];let n=selectedTable;let factors=shuffle([...Array(10)].map((_,i)=>i+1));
+  factors.forEach(a=>{let ans=n*a;let text=mode==='mul'?`${n} × ${a} = ?`:`${ans} : ${n} = ?`;let c=shuffle([ans,wrongNear(ans)]);q.push({type:'mc',phase:'🥇 Vòng 1: Trắc nghiệm 2 đáp án',text,answer:mode==='mul'?ans:a,choices: mode==='mul'?c:shuffle([a,wrongNear(a)]),point:10,explain:mode==='mul'?`${n} × ${a} = ${ans}`:`${ans} : ${n} = ${a} vì ${n} × ${a} = ${ans}`})});
+  factors=shuffle([...Array(10)].map((_,i)=>i+1));factors.forEach(a=>{let ans=n*a;q.push({type:'input',phase:'🥈 Vòng 2: Tự điền kết quả',text:mode==='mul'?`${a} × ${n} = ?`:`${ans} : ${a} = ?`,answer:mode==='mul'?ans:n,point:15,explain:mode==='mul'?`${a} × ${n} = ${ans}`:`${ans} : ${a} = ${n} vì ${a} × ${n} = ${ans}`})});
+  factors=shuffle([...Array(10)].map((_,i)=>i+1));factors.forEach((a,i)=>{let thing=items[Math.floor(Math.random()*items.length)],name=names[Math.floor(Math.random()*names.length)],place=places[Math.floor(Math.random()*places.length)],ans=n*a;let kind=i%2===0?'mul':'div';if(Math.random()<0.5)kind=kind==='mul'?'div':'mul';let template=wordTemplates[kind][Math.floor(Math.random()*wordTemplates[kind].length)];let made=template(name,a,n,thing,place,ans);let answer=made.specialAnswer!==undefined?made.specialAnswer:(kind==='mul'?ans:a);let explain=made.specialAnswer!==undefined?made.explain+` Kết quả là ${answer}.`:made.explain;q.push({type:'word',phase:'🥉 Vòng 3: Toán lời văn thực tế - trộn nhân và chia',text:made.text,answer,point:20,explain})});
+  let selected=shuffle(q.filter(x=>x.type===selectedRound)).slice(0,10);return selected;}
+function roundName(r){return r==='mc'?'Vòng trắc nghiệm':r==='input'?'Vòng tự điền':'Vòng toán lời văn'}
+function getUniqueGift(){let used=JSON.parse(localStorage.getItem('usedMulGameGifts')||'[]');let available=giftPool.filter(g=>!used.includes(g.name));if(available.length===0){used=[];available=[...giftPool]}let gift=available[Math.floor(Math.random()*available.length)];used.push(gift.name);localStorage.setItem('usedMulGameGifts',JSON.stringify(used));return gift}
+function startGame(){let name=$('student').value.trim()||'Bạn nhỏ';localStorage.setItem('studentName',name);questions=makeQuestions();idx=0;score=0;rewards=0;combo=0;correct=0;review=[];answered=false;startTime=Date.now();clearInterval(timer);timer=setInterval(updateTime,1000);$('start').classList.add('hidden');$('leaderPanel').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');$('sName').innerText=name;$('sTable').innerText=(selectedRound==='word'?'Nhân & chia ':mode==='mul'?'Nhân ':'Chia ')+selectedTable+' - '+roundName(selectedRound);$('mascot').innerText=$('mascotPick').value.split(' ')[0];showQuestion();}
+function updateTime(){let s=Math.floor((Date.now()-startTime)/1000);$('sTime').innerText=formatTime(s)}function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function showQuestion(){answered=false;let q=questions[idx];$('phase').innerText=q.phase;$('question').innerHTML=q.text+(q.type==='word'?'<small>Em hãy nhập một số vào ô trả lời.</small>':'');$('feedback').classList.add('hidden');$('nextBtn').classList.add('hidden');$('bar').style.width=((idx)/questions.length*100)+'%';$('sScore').innerText=score;$('sReward').innerText=rewards;$('sCombo').innerText=combo;$('choices').innerHTML='';$('answerBox').classList.toggle('hidden',q.type==='mc');$('answerInput').value=''; if(q.type==='mc'){q.choices.forEach(ch=>{let b=document.createElement('button');b.className='choice';b.innerText=ch;b.onclick=()=>checkAnswer(ch);$('choices').appendChild(b)})}else setTimeout(()=>$('answerInput').focus(),50)}
+$('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitInput()});
+function submitInput(){let v=Number($('answerInput').value);if($('answerInput').value==='')return;checkAnswer(v)}
+function checkAnswer(v){if(answered)return;answered=true;let q=questions[idx],ok=Number(v)===Number(q.answer),bonus=0;if(ok){score+=q.point;correct++;combo++;if(combo===3){bonus=20;rewards++;score+=bonus}if(combo===5){bonus+=50;rewards++;score+=50}beep(true);stars();$('mascot').classList.add('jump');setTimeout(()=>$('mascot').classList.remove('jump'),500)}else{combo=0;beep(false)}
+ let msg=ok?`✅ ${praise[Math.floor(Math.random()*praise.length)]}<br>${q.explain}<br>+${q.point} điểm ${bonus?'<br>🎁 Thưởng combo: +'+bonus+' điểm':''}`:`❌ Tiếc quá! Đáp án đúng là <b>${q.answer}</b>.<br>${q.explain}<br>Em hãy cố gắng nhé!`;
+ $('feedback').innerHTML=msg;$('feedback').className='feedback '+(ok?'ok':'bad');$('feedback').classList.remove('hidden');$('nextBtn').classList.remove('hidden');$('sScore').innerText=score;$('sReward').innerText=rewards;$('sCombo').innerText=combo;review.push({text:q.text,yours:v,answer:q.answer,ok,explain:q.explain});}
+function nextQuestion(){idx++;if(idx>=questions.length)finish();else showQuestion()}
+function finish(){clearInterval(timer);$('bar').style.width='100%';confetti();currentGift=getUniqueGift();let seconds=Math.floor((Date.now()-startTime)/1000);saveRank(seconds);$('game').classList.add('hidden');$('result').classList.remove('hidden');$('rScore').innerText=score;$('rRewards').innerText=rewards+' combo';$('giftIcon').innerText=currentGift.icon;$('giftName').innerText=currentGift.name;$('rCorrect').innerText=correct+'/'+questions.length;$('rTime').innerText=formatTime(seconds);let pct=Math.round(correct/questions.length*100);let c=pct===100?'👑 Siêu anh hùng bảng nhân! Em nhận được '+currentGift.name+'!':pct>=90?'🏆 Xuất sắc! Quà của em là '+currentGift.name+'!':pct>=80?'🥇 Rất giỏi! Quà của em là '+currentGift.name+'!':pct>=70?'🥈 Giỏi! Quà của em là '+currentGift.name+'!':pct>=60?'👍 Khá! Quà của em là '+currentGift.name+'!':pct>=50?'😊 Cố gắng thêm một chút! Em vẫn nhận được '+currentGift.name+'!':'💪 Đừng bỏ cuộc, luyện lại sẽ tiến bộ! Em nhận được '+currentGift.name+' để động viên!';$('comment').innerText=c;let html='';review.forEach((r,i)=>{html+=`<div class="review ${r.ok?'':'wrong'}"><b>Câu ${i+1}:</b> ${r.text}<br>Đáp án của em: <b>${r.yours}</b> | Đáp án đúng: <b>${r.answer}</b><br><span class="small">Giải thích: ${r.explain}</span></div>`});$('reviewList').innerHTML=html;}
+function saveRank(seconds){let arr=JSON.parse(localStorage.getItem('mulGameRanks')||'[]');arr.push({name:$('sName').innerText,table:$('sTable').innerText,score,correct,total:questions.length,time:formatTime(seconds),date:new Date().toLocaleDateString('vi-VN'),gift:currentGift?currentGift.name:''});arr=arr.sort((a,b)=>b.score-a.score).slice(0,10);localStorage.setItem('mulGameRanks',JSON.stringify(arr))}
+function showLeaderboard(){let arr=JSON.parse(localStorage.getItem('mulGameRanks')||'[]');let html=arr.length?'<table class="leader"><tr><th>Hạng</th><th>Tên</th><th>Bảng</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th></tr>'+arr.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.table}</td><td>${r.score}</td><td>${r.correct}/${r.total}</td><td>${r.time}</td></tr>`).join('')+'</table>':'<p>Chưa có kết quả nào.</p>';$('leaderContent').innerHTML=html;$('start').classList.add('hidden');$('result').classList.add('hidden');$('leaderPanel').classList.remove('hidden')}
+function restartSame(){startGame()}function goHome(){clearInterval(timer);$('game').classList.add('hidden');$('result').classList.add('hidden');$('leaderPanel').classList.add('hidden');$('start').classList.remove('hidden')}
+function confetti(){let c=$('confetti');c.innerHTML='';for(let i=0;i<70;i++){let p=document.createElement('div');p.className='piece';p.innerText=['🎉','⭐','🎁','🏅','💎'][Math.floor(Math.random()*5)];p.style.left=Math.random()*100+'vw';p.style.top='-40px';p.style.animationDelay=Math.random()*0.8+'s';c.appendChild(p)}setTimeout(()=>c.innerHTML='',2300)}
+function stars(){let s=$('stars');for(let i=0;i<12;i++){let p=document.createElement('div');p.className='starPiece';p.innerText='⭐';p.style.left=(45+Math.random()*10)+'vw';p.style.top=(50+Math.random()*10)+'vh';s.appendChild(p)}setTimeout(()=>s.innerHTML='',1000)}
+init();
+</script>
+</body>
+</html>
